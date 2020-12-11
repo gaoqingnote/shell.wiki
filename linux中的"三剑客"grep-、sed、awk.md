@@ -36,6 +36,14 @@ cat passwd |awk -F ':' 'BEGIN{count=0}{name[count]=$1;count++}END{for(i=0;i<NR;i
 a=`curl -s https://testerhome.com/topics|grep -o 'href="/topics/[0-9]*"' |awk -F '/|"' '{print $4}'`; echo $a
 
 a=`curl -s https://testerhome.com/topics|grep -o 'href="/topics/[0-9]*"' |awk -F '/|"' '{print $4}'`; for id in $a;do url='https://testerhome.com/topics/'$id;zan=`curl -s $url |grep -o -m1 '<span>[0-9]*' |awk -F '>' '{print $2}'`;echo $zan;done
-1
+
+
+
+a=`curl -s https://testerhome.com/topics|grep -o 'href="/topics/[0-9]*"' |awk -F '/|"' '{print $4}'`; for id in $a;do url='https://testerhome.com/topics/'$id;zan=`curl -s $url |grep -o -m1 '<span>[0-9]*' |awk -F '>' '{print $2}'`;if [ -n "$zan" ];then echo $url '点赞人数：' $zan; else echo $url "点赞人数：" 0;fi;done | awk -F '/' '{print $NF}'
+
+
+
+
+
 
 sed 更适合编辑匹配到的文本
