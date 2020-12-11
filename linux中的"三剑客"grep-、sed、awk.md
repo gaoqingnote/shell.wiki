@@ -27,7 +27,7 @@ cat passwd | awk -F ':' '{print $2"\t"$3}'  （\t表示制表符，打印出来�
 curl -s http://www.baidu.com/s?wd=mps | grep -o "结果约[0-9,]*" | awk -F '个|约' '{print $1}'
 
 curl -s http://www.baidu.com/s?wd=mps | grep -o "结果约[0-9,]*" | awk -F '个|约' '{print $2}'
-
+BEGIN 模式指定了处理文本之前需要执行的操作：END 模式指定了处理完所有行之后所需要执行的操作。
 
 cat passwd |awk -F ':' 'BEGIN{count=0}{name[count]=$1;count++}END{for(i=0;i<NR;i++)print i,name[i]}'
 
