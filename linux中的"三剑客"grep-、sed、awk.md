@@ -4,6 +4,8 @@ curl -s http://www.baidu.com/s?wd=mps | grep "结果约"     -s去掉打印的�
 
 curl -s http://www.baidu.com/s?wd=mps | grep -o "结果约[0-9,]*"
 
+curl -s http://www.baidu.com/s?wd=ip | grep "我的ip地址"
+
 
 
 ###  | 管道 将管道前面的内容作为输入给管道后的指令
@@ -31,6 +33,9 @@ BEGIN 模式指定了处理文本之前需要执行的操作：END 模式指定�
 
 cat passwd |awk -F ':' 'BEGIN{count=0}{name[count]=$1;count++}END{for(i=0;i<NR;i++)print i,name[i]}'
 
+a=`curl -s https://testerhome.com/topics|grep -o 'href="/topics/[0-9]*"' |awk -F '/|"' '{print $4}'`; echo $a
 
+a=`curl -s https://testerhome.com/topics|grep -o 'href="/topics/[0-9]*"' |awk -F '/|"' '{print $4}'`; for id in $a;do url='https://testerhome.com/topics/'$id;zan=`curl -s $url |grep -o -m1 '<span>[0-9]*' |awk -F '>' '{print $2}'`;echo $zan;done
+1
 
 sed 更适合编辑匹配到的文本
